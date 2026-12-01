@@ -23,6 +23,14 @@ region = Rect2(96, 0, 32, 32)
 atlas = ExtResource("2_8rhti")
 region = Rect2(128, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vi8l"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rhti"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(224, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_sebrp"]
 animations = [{
 "frames": [{
@@ -44,6 +52,22 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vi8l")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rhti")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p6lxw"]
@@ -57,9 +81,8 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1101113937]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_sebrp")
-animation = &"idle"
+animation = &"right"
 autoplay = "idle"
-frame_progress = 0.26762354
 
 [node name="Area2D" type="Area2D" parent="AnimatedSprite2D" unique_id=614708059]
 
