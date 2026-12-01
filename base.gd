@@ -5,7 +5,7 @@ var direction = Vector2(1, 0)
 var bounds = Rect2i()
 var window_size = Vector2(128, 64)
 var window_position = Vector2()
-
+var label: Label
 var velocity_y := 0.0
 var gravity := 1800.0
 var jump_speed := 900.0
@@ -21,6 +21,17 @@ func _ready():
 		bounds = bounds.merge(DisplayServer.screen_get_usable_rect(i))
 	window_position = Vector2(DisplayServer.window_get_position())
 	DisplayServer.window_set_size(Vector2i(window_size))
+	label = Label.new()
+	label.text = "hi im\nblobby"
+	label.size = Vector2(32, 16)
+	label.position = Vector2(-32, -15)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 3)
+	label.add_theme_constant_override("outline_size", 3)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.visible = false
+	add_child(label)
 
 func get_floor_y() -> float:
 	var center_x = window_position.x + window_size.x / 2
@@ -64,6 +75,9 @@ func _physics_process(delta: float) -> void:
 	window_position.x = clamp(window_position.x, bounds.position.x, bounds.end.x - window_size.x)
 
 	DisplayServer.window_set_position(Vector2i(window_position))
+
+	var mouse = Vector2(DisplayServer.mouse_get_position())
+	label.visible = Rect2(window_position, window_size).has_point(mouse) and not dragging
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
