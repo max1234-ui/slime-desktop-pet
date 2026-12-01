@@ -23,13 +23,13 @@ region = Rect2(96, 0, 32, 32)
 atlas = ExtResource("2_8rhti")
 region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3vi8l"]
-atlas = ExtResource("2_8rhti")
-region = Rect2(192, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_8rhti"]
 atlas = ExtResource("2_8rhti")
 region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vi8l"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sebrp"]
 animations = [{
@@ -50,8 +50,16 @@ animations = [{
 "texture": SubResource("AtlasTexture_56f15")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"default",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rhti")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -59,14 +67,6 @@ animations = [{
 }],
 "loop": 1,
 "name": &"left",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8rhti")
-}],
-"loop": 1,
-"name": &"right",
 "speed": 5.0
 }]
 
@@ -81,8 +81,7 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1101113937]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_sebrp")
-animation = &"right"
-autoplay = "idle"
+autoplay = "default"
 
 [node name="Area2D" type="Area2D" parent="AnimatedSprite2D" unique_id=614708059]
 

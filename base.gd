@@ -2,7 +2,7 @@ extends Node2D
 
 var speed = 300
 var direction = Vector2(1, 0)
-var screen_size = Vector2()
+var bounds = Rect2i()
 var window_size = Vector2(128, 64)
 var window_position = Vector2()
 
@@ -11,39 +11,57 @@ var gravity := 1800.0
 var jump_speed := 900.0
 var dragging := false
 var drag_offset := Vector2.ZERO
+var hurt_speed := 1200.0
+var hurt_time := 0.6
+var hurt_timer := 0.0
 
 func _ready():
-	screen_size = Vector2(DisplayServer.screen_get_size())
+	bounds = DisplayServer.screen_get_usable_rect(0)
+	for i in range(1, DisplayServer.get_screen_count()):
+		bounds = bounds.merge(DisplayServer.screen_get_usable_rect(i))
 	window_position = Vector2(DisplayServer.window_get_position())
 	DisplayServer.window_set_size(Vector2i(window_size))
 
+func get_floor_y() -> float:
+	var center_x = window_position.x + window_size.x / 2
+	for i in range(DisplayServer.get_screen_count()):
+		var rect = DisplayServer.screen_get_usable_rect(i)
+		if center_x >= rect.position.x and center_x < rect.end.x:
+			return rect.end.y - window_size.y
+	return bounds.end.y - window_size.y
+
 func _physics_process(delta: float) -> void:
-	var floor_y = screen_size.y - window_size.y
+	var floor_y = get_floor_y()
 
 	if dragging:
 		var old_x = window_position.x
 		window_position = Vector2(DisplayServer.mouse_get_position()) - drag_offset
 		velocity_y = 0.0
+		hurt_timer = 0.0
 		var dx = window_position.x - old_x
 		if abs(dx) > 1:
-			$AnimatedSprite2D.play("left" if dx < 0 else "right")
+			$AnimatedSprite2D.play("left")
+			$AnimatedSprite2D.flip_h = dx > 0
 	else:
-		window_position.x += direction.x * speed * delta
+		$AnimatedSprite2D.flip_h = false
 		velocity_y += gravity * delta
 		window_position.y += velocity_y * delta
-
-		if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:
-			direction.x *= -1
-		$AnimatedSprite2D.play("left" if direction.x < 0 else "right")
+		if hurt_timer > 0:
+			hurt_timer -= delta
+			$AnimatedSprite2D.play("hurt")
+		else:
+			$AnimatedSprite2D.play("default")
 
 	if window_position.y >= floor_y:
+		if velocity_y > hurt_speed:
+			hurt_timer = hurt_time
 		window_position.y = floor_y
 		velocity_y = 0.0
-	if window_position.y <= 0:
-		window_position.y = 0
+	if window_position.y <= bounds.position.y:
+		window_position.y = bounds.position.y
 		velocity_y = 0.0
 
-	window_position.x = clamp(window_position.x, 0, screen_size.x - window_size.x)
+	window_position.x = clamp(window_position.x, bounds.position.x, bounds.end.x - window_size.x)
 
 	DisplayServer.window_set_position(Vector2i(window_position))
 
