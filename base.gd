@@ -3,8 +3,14 @@ extends Node2D
 var speed = 300
 var direction = Vector2(1, 0)
 var screen_size = Vector2()
-var window_size = Vector2(500, 500)
-var window_position = Vector2() # Added missing variable
+var window_size = Vector2(128, 64)
+var window_position = Vector2()
+
+var velocity_y := 0.0
+var gravity := 1800.0
+var jump_speed := 900.0
+var dragging := false
+var drag_offset := Vector2.ZERO
 
 func _ready():
 	screen_size = Vector2(DisplayServer.screen_get_size())
@@ -14,12 +20,32 @@ func _ready():
 	DisplayServer.window_set_size(Vector2i(window_size))
 
 func _physics_process(delta: float) -> void:
-	window_position += direction * speed * delta
+	var floor_y = screen_size.y - window_size.y
+
+	window_position.x += direction.x * speed * delta
+	velocity_y += gravity * delta
+	window_position.y += velocity_y * delta
+
+	if window_position.y >= floor_y:
+		window_position.y = floor_y
+		velocity_y = 0.0
+	if window_position.y <= 0:
+		window_position.y = 0
+		velocity_y = 0.0
+
+	if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:
+		direction.x *= -1
 	window_position.x = clamp(window_position.x, 0, screen_size.x - window_size.x)
-	window_position.y = clamp(window_position.y, 0, screen_size.y - window_size.y)
+
 	DisplayServer.window_set_position(Vector2i(window_position))
 
 	if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:
 		direction.x *= -1
 	if window_position.y <= 0 or window_position.y >= screen_size.y - window_size.y:
 		direction.y *= -1
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var floor_y = screen_size.y - window_size.y
+		if window_position.y >= floor_y - 1:
+			velocity_y = -jump_speed

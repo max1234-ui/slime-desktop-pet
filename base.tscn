@@ -50,6 +50,7 @@ animations = [{
 size = Vector2(29, 13)
 
 [node name="Node2D" type="Node2D" unique_id=1009331059]
+position = Vector2(16, 0)
 script = ExtResource("1_3vi8l")
 metadata/_edit_group_ = true
 
