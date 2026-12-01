@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dactn5754uyx5"]
+
+[ext_resource type="Script" uid="uid://dckgfgyii30ay" path="res://base.gd" id="1_3vi8l"]
+[ext_resource type="Texture2D" uid="uid://brk7s1oqhy6xc" path="res://slime.png" id="2_8rhti"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohhpf"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21bcp"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpea4"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42dj3"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56f15"]
+atlas = ExtResource("2_8rhti")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sebrp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohhpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21bcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpea4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42dj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56f15")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p6lxw"]
+size = Vector2(29, 13)
+
+[node name="Node2D" type="Node2D" unique_id=1009331059]
+script = ExtResource("1_3vi8l")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1101113937]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_sebrp")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.26762354
+
+[node name="Area2D" type="Area2D" parent="AnimatedSprite2D" unique_id=614708059]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Area2D" unique_id=1238920340]
+position = Vector2(0.5, 9.5)
+shape = SubResource("RectangleShape2D_p6lxw")
